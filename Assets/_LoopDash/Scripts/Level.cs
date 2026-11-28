@@ -122,6 +122,7 @@ public class Level : MonoBehaviour
     {
         StopAllCoroutines();
         deathCount = 0;
+        CheckpointManager.ClearRun();
         SceneManager.LoadScene("MainMenu");
     }
 
@@ -145,6 +146,7 @@ public class Level : MonoBehaviour
     public void RestartLevel()
     {
         deathCount = 0;
+        CheckpointManager.ClearRun();
         ReloadCurrentScene();
     }
 

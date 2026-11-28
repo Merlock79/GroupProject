@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public enum PlayerMode { Cube, Ship }
 
@@ -27,10 +28,11 @@ public class PlayerModeManager : MonoBehaviour
         }
         Instance = this;
         GameObject existing = GameObject.FindGameObjectWithTag("Player");
-        Vector3 position = startPoint != null ? startPoint.position : existing != null ? existing.transform.position : transform.position;
+        var checkpoint = CheckpointManager.Active;
+        Vector3 position = checkpoint.HasValue ? checkpoint.Value.Position : startPoint != null ? startPoint.position : existing != null ? existing.transform.position : transform.position;
         Quaternion rotation = existing != null ? existing.transform.rotation : startPoint != null ? startPoint.rotation : Quaternion.identity;
-        CurrentMode = startMode;
-        GameObject prefab = GetPrefab(startMode);
+        CurrentMode = checkpoint.HasValue ? checkpoint.Value.Mode : startMode;
+        GameObject prefab = GetPrefab(CurrentMode);
         if (prefab == null)
         {
             Debug.LogError($"PlayerModeManager: {startMode} prefab is not assigned", this);
@@ -49,8 +51,8 @@ public class PlayerModeManager : MonoBehaviour
     private void Update()
     {
         if (!debugModeSwitching) return;
-        if (Input.GetKeyDown(KeyCode.F1)) SetMode(PlayerMode.Cube);
-        if (Input.GetKeyDown(KeyCode.F2)) SetMode(PlayerMode.Ship);
+        if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame) SetMode(PlayerMode.Cube);
+        if (Keyboard.current != null && Keyboard.current.f2Key.wasPressedThisFrame) SetMode(PlayerMode.Ship);
     }
 
     public void SetMode(PlayerMode mode)
