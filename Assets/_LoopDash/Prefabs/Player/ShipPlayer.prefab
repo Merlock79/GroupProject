@@ -230,9 +230,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShipWeapon
   bulletPrefab: {fileID: 114000, guid: aaeb08a843854d24b4163f374c046a44, type: 3}
   muzzle: {fileID: 400200}
+  damageUpgrade: {fileID: 11400000, guid: 413f8396686c4d4e81dd91c30be19f97, type: 2}
+  bulletCountUpgrade: {fileID: 11400000, guid: 3e66d4fd490c4843af4c567144eeba47, type: 2}
   cooldown: 0.3
-  damage: 1
-  projectilesPerShot: 1
   shotAngles:
   - 0
   - -15
