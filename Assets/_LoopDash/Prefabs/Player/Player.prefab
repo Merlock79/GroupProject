@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 6438564407030597666}
   - component: {fileID: 5489862361946149645}
   - component: {fileID: 6598199835219366244}
+  - component: {fileID: 6912124827034827254}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -281,6 +282,14 @@ MonoBehaviour:
   flashDuration: 0.3
   flashColor: {r: 0.98742133, g: 0.8928375, b: 0.24530262, a: 1}
   flashOrangeColor: {r: 0.8301887, g: 0.25037912, b: 0.14358597, a: 1}
+--- !u!81 &6912124827034827254
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7289374086260761837}
+  m_Enabled: 1
 --- !u!1001 &7238451102391081001
 PrefabInstance:
   m_ObjectHideFlags: 0

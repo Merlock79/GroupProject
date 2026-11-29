@@ -9,6 +9,7 @@ public class ShipMovement : MonoBehaviour
     [SerializeField] private float verticalDrag = 0.2f;
     [SerializeField] private float maxVerticalSpeed = 6f;
     [SerializeField] private float maxTilt = 20f;
+    [SerializeField, Min(0f)] private float groundTiltRecoveryDistance = 0.75f;
     [SerializeField] private LayerMask collisionMask = Physics.DefaultRaycastLayers;
     [SerializeField] private Transform shipVisual;
     [SerializeField] private float boxDeathSpeed = 0.2f;
@@ -19,6 +20,7 @@ public class ShipMovement : MonoBehaviour
     private CubeCollision collision;
     private bool thrustHeld;
     private float verticalSpeed;
+    private float groundTiltMultiplier = 1f;
 
     public float VerticalSpeed => verticalSpeed;
     public float HorizontalSpeed => horizontalSpeed;
@@ -75,12 +77,34 @@ public class ShipMovement : MonoBehaviour
         float verticalTravel = collision.DistanceToSolid(position, direction, Mathf.Abs(dy), out _);
         position.y += Mathf.Sign(dy) * verticalTravel;
         body.MovePosition(position);
+
+        UpdateGroundTilt(position);
     }
 
     private void Update()
     {
         if (shipVisual == null) return;
         float angle = maxVerticalSpeed <= 0f ? 0f : Mathf.Clamp(verticalSpeed / maxVerticalSpeed, -1f, 1f) * maxTilt;
+        angle *= groundTiltMultiplier;
         shipVisual.localRotation = Quaternion.Euler(0f, 0f, angle);
+    }
+
+    private void UpdateGroundTilt(Vector3 position)
+    {
+        if (groundTiltRecoveryDistance <= 0f)
+        {
+            groundTiltMultiplier = 1f;
+            return;
+        }
+
+        float groundDistance = collision.DistanceToSolid(
+            position,
+            Vector3.down,
+            groundTiltRecoveryDistance,
+            out RaycastHit groundHit);
+
+        groundTiltMultiplier = groundHit.collider != null && CubeCollision.IsFloor(groundHit)
+            ? Mathf.Clamp01(groundDistance / groundTiltRecoveryDistance)
+            : 1f;
     }
 }

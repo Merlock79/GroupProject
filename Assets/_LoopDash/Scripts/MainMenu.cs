@@ -23,6 +23,11 @@ public class MainMenu : MonoBehaviour
         progressionTree.Closed -= RestoreMenuControls;
     }
 
+    public void AddTestMoney()
+    {
+        CoinStorage.AddCoins(100f);
+    }
+
     public void OpenProgression()
     {
         menuControls.interactable = false;
