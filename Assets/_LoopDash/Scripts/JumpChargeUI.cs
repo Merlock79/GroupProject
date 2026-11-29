@@ -1,21 +1,22 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 /// <summary>Shows whether the active cube can spend its extra jump charge.</summary>
 public sealed class JumpChargeUI : MonoBehaviour
 {
     [SerializeField] private CubeMovement movement;
-    [SerializeField] private Image cellImage;
-    [SerializeField] private Image chargeIcon;
-    [SerializeField] private Sprite chargedCellSprite;
-    [SerializeField] private Sprite emptyCellSprite;
+    [SerializeField] private UnityEngine.UI.Image fillImage;
+    [SerializeField] private TMP_Text statusLabel;
+    [SerializeField] private Color availableColor = new Color(1f, 0.72f, 0.16f);
+    [SerializeField] private Color emptyColor = new Color(0.12f, 0.16f, 0.23f);
 
+    private GameObject resolvedPlayer;
     private bool hasDisplayedState;
     private bool displayedCharge;
 
     private void OnEnable()
     {
-        ResolveVisuals();
+        hasDisplayedState = false;
         ResolveMovement();
         Refresh();
     }
@@ -26,25 +27,17 @@ public sealed class JumpChargeUI : MonoBehaviour
         Refresh();
     }
 
-    private void ResolveVisuals()
-    {
-        if (cellImage == null) cellImage = GetComponent<Image>();
-        if (chargeIcon == null)
-        {
-            Transform iconTransform = transform.Find("JumpIcon");
-            if (iconTransform != null) chargeIcon = iconTransform.GetComponent<Image>();
-        }
-    }
-
     private void ResolveMovement()
     {
         PlayerModeManager manager = PlayerModeManager.Instance;
         if (manager != null)
         {
-            CubeMovement currentMovement = manager.CurrentPlayer != null
-                ? manager.CurrentPlayer.GetComponent<CubeMovement>()
+            if (resolvedPlayer == manager.CurrentPlayer) return;
+
+            resolvedPlayer = manager.CurrentPlayer;
+            movement = resolvedPlayer != null
+                ? resolvedPlayer.GetComponent<CubeMovement>()
                 : null;
-            if (movement != currentMovement) movement = currentMovement;
         }
         else if (movement == null)
         {
@@ -57,12 +50,8 @@ public sealed class JumpChargeUI : MonoBehaviour
         bool hasCharge = movement != null && movement.HasExtraJump;
         if (hasDisplayedState && displayedCharge == hasCharge) return;
 
-        if (chargeIcon != null) chargeIcon.enabled = hasCharge;
-        if (cellImage != null)
-        {
-            Sprite stateSprite = hasCharge ? chargedCellSprite : emptyCellSprite;
-            if (stateSprite != null) cellImage.sprite = stateSprite;
-        }
+        fillImage.color = hasCharge ? availableColor : emptyColor;
+        statusLabel.text = hasCharge ? "1/1" : "0/1";
 
         displayedCharge = hasCharge;
         hasDisplayedState = true;

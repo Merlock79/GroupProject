@@ -47,6 +47,7 @@ public class MainMenu : MonoBehaviour
             return;
         }
 
+        CheckpointManager.ClearRun();
         SceneManager.LoadScene(testLevelSceneName);
     }
 

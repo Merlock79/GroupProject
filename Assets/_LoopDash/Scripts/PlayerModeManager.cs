@@ -27,8 +27,12 @@ public class PlayerModeManager : MonoBehaviour
             return;
         }
         Instance = this;
+        CheckpointManager.BeginLevel(gameObject.scene.path);
+        if (!TryGetComponent(out CheckpointManager checkpointManager))
+            gameObject.AddComponent<CheckpointManager>();
+
         GameObject existing = GameObject.FindGameObjectWithTag("Player");
-        var checkpoint = CheckpointManager.Active;
+        CheckpointManager.Checkpoint? checkpoint = CheckpointManager.Active;
         Vector3 position = checkpoint.HasValue ? checkpoint.Value.Position : startPoint != null ? startPoint.position : existing != null ? existing.transform.position : transform.position;
         Quaternion rotation = existing != null ? existing.transform.rotation : startPoint != null ? startPoint.rotation : Quaternion.identity;
         CurrentMode = checkpoint.HasValue ? checkpoint.Value.Mode : startMode;

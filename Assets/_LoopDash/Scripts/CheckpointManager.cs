@@ -4,29 +4,141 @@ using UnityEngine.InputSystem;
 
 public class CheckpointManager : MonoBehaviour
 {
-    public struct Checkpoint { public Vector3 Position; public PlayerMode Mode; public Checkpoint(Vector3 p, PlayerMode m) { Position = p; Mode = m; } }
+    public readonly struct Checkpoint
+    {
+        public readonly Vector3 Position;
+        public readonly PlayerMode Mode;
+
+        public Checkpoint(Vector3 position, PlayerMode mode)
+        {
+            Position = position;
+            Mode = mode;
+        }
+    }
+
     private static readonly List<Checkpoint> history = new List<Checkpoint>();
-    private static int remaining = -1;
+    private static string levelScenePath;
+    private static CheckpointManager instance;
+
     [SerializeField, Min(0)] private int installationLimit = 3;
-    [SerializeField] private float markerHeight = 1f;
+
     private readonly List<GameObject> markers = new List<GameObject>();
-    private InputAction setAction, undoAction;
-    public int Remaining => remaining;
+    private InputAction setAction;
+    private InputAction undoAction;
+
+    public static CheckpointManager Instance => instance;
+    public int Capacity => installationLimit;
+    public int Remaining => Mathf.Max(0, Capacity - history.Count);
     public IReadOnlyList<Checkpoint> History => history;
     public static Checkpoint? Active => history.Count == 0 ? (Checkpoint?)null : history[history.Count - 1];
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void ResetStatics() { history.Clear(); remaining = -1; }
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] private static void EnsurePresent()
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
     {
-        if (FindObjectOfType<CheckpointManager>() == null)
-            new GameObject("CheckpointManager").AddComponent<CheckpointManager>();
+        history.Clear();
+        levelScenePath = null;
+        instance = null;
     }
-    private void Awake() { if (remaining < 0) remaining = installationLimit; setAction = new InputAction("Set Checkpoint", binding: "<Keyboard>/x"); undoAction = new InputAction("Undo Checkpoint", binding: "<Keyboard>/z"); }
-    private void OnEnable() { setAction.performed += Set; undoAction.performed += Undo; setAction.Enable(); undoAction.Enable(); RebuildMarkers(); }
-    private void OnDisable() { setAction.performed -= Set; undoAction.performed -= Undo; setAction.Disable(); undoAction.Disable(); }
-    private void OnDestroy() { setAction.Dispose(); undoAction.Dispose(); }
-    private void Set(InputAction.CallbackContext _) { var pm = PlayerModeManager.Instance; if (pm == null || pm.CurrentPlayer == null || remaining <= 0) return; var t = pm.CurrentPlayer.transform; history.Add(new Checkpoint(t.position, pm.CurrentMode)); remaining--; AddMarker(t.position); }
-    private void Undo(InputAction.CallbackContext _) { if (history.Count == 0) return; history.RemoveAt(history.Count - 1); remaining = Mathf.Max(0, remaining); if (markers.Count > 0) { Destroy(markers[markers.Count - 1]); markers.RemoveAt(markers.Count - 1); } }
-    private void AddMarker(Vector3 position) { var marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder); marker.name = "Checkpoint Marker"; marker.transform.position = position + Vector3.up * markerHeight; marker.transform.localScale = new Vector3(.8f,.12f,.8f); Destroy(marker.GetComponent<Collider>()); var r = marker.GetComponent<Renderer>(); r.material.color = Color.cyan; markers.Add(marker); }
-    private void RebuildMarkers() { foreach (var m in markers) if (m != null) Destroy(m); markers.Clear(); foreach (var cp in history) AddMarker(cp.Position); }
-    public static void ClearRun() { history.Clear(); remaining = -1; }
+
+    internal static void BeginLevel(string scenePath)
+    {
+        if (levelScenePath == scenePath) return;
+
+        ClearRun();
+        levelScenePath = scenePath;
+    }
+
+    private void Awake()
+    {
+        instance = this;
+        setAction = new InputAction("Set Checkpoint", InputActionType.Button, "<Keyboard>/x");
+        undoAction = new InputAction("Undo Checkpoint", InputActionType.Button, "<Keyboard>/z");
+    }
+
+    private void OnEnable()
+    {
+        setAction.performed += Set;
+        undoAction.performed += Undo;
+        setAction.Enable();
+        undoAction.Enable();
+        RebuildMarkers();
+    }
+
+    private void OnDisable()
+    {
+        setAction.performed -= Set;
+        undoAction.performed -= Undo;
+        setAction.Disable();
+        undoAction.Disable();
+        ClearMarkers();
+    }
+
+    private void OnDestroy()
+    {
+        setAction.Dispose();
+        undoAction.Dispose();
+        if (instance == this) instance = null;
+    }
+
+    private void Set(InputAction.CallbackContext context)
+    {
+        PlayerModeManager manager = PlayerModeManager.Instance;
+        if (manager.CurrentPlayer == null || Remaining == 0) return;
+
+        GameObject player = manager.CurrentPlayer;
+        if ((player.TryGetComponent(out CubeController cube) && cube.IsDead) ||
+            (player.TryGetComponent(out ShipController ship) && ship.IsDead)) return;
+
+        Vector3 position = player.transform.position;
+        history.Add(new Checkpoint(position, manager.CurrentMode));
+        AddMarker(position);
+    }
+
+    private void Undo(InputAction.CallbackContext context)
+    {
+        if (history.Count == 0) return;
+
+        history.RemoveAt(history.Count - 1);
+        RebuildMarkers();
+    }
+
+    private void AddMarker(Vector3 position)
+    {
+        GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        marker.name = "Checkpoint Marker";
+        marker.transform.SetParent(transform, false);
+        marker.transform.position = position;
+        marker.transform.localScale = new Vector3(0.8f, 0.12f, 0.8f);
+        Collider markerCollider = marker.GetComponent<Collider>();
+        markerCollider.enabled = false;
+        Destroy(markerCollider);
+        Renderer markerRenderer = marker.GetComponent<Renderer>();
+        markerRenderer.material.color = Color.cyan;
+        markers.Add(marker);
+    }
+
+    private void RebuildMarkers()
+    {
+        ClearMarkers();
+        foreach (Checkpoint checkpoint in history)
+        {
+            AddMarker(checkpoint.Position);
+        }
+    }
+
+    private void ClearMarkers()
+    {
+        foreach (GameObject marker in markers)
+        {
+            Destroy(marker.GetComponent<Renderer>().sharedMaterial);
+            Destroy(marker);
+        }
+        markers.Clear();
+    }
+
+    public static void ClearRun()
+    {
+        history.Clear();
+        if (instance != null) instance.ClearMarkers();
+    }
 }
