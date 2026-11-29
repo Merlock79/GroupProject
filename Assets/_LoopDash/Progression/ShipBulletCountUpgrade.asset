@@ -19,5 +19,7 @@ MonoBehaviour:
   maxLevel: 4
   basePrice: 50
   priceMultiplier: 1.85
-  requirements: []
+  requirements:
+  - upgrade: {fileID: 11400000, guid: 413f8396686c4d4e81dd91c30be19f97, type: 2}
+    level: 1
   effect: {fileID: 11400000, guid: ec415332bec0488da3167b0558f0cc57, type: 2}

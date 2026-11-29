@@ -5,21 +5,36 @@ public sealed class ShipWeapon : MonoBehaviour
 {
     [SerializeField] private ShipBullet bulletPrefab;
     [SerializeField] private Transform muzzle;
+    [SerializeField] private UpgradeDefinition unlockUpgrade;
     [SerializeField] private UpgradeDefinition damageUpgrade;
     [SerializeField] private UpgradeDefinition bulletCountUpgrade;
     [SerializeField, Min(0f)] private float cooldown = 0.3f;
     [SerializeField] private float[] shotAngles = { 0f, -15f, 15f, -30f, 30f };
 
     private float nextAllowedTime;
+    private ShipWeaponUnlockEffect unlockEffect;
     private ShipDamageEffect damageEffect;
     private ShipBulletCountEffect bulletCountEffect;
 
-    public bool IsReady => isActiveAndEnabled && Time.time >= nextAllowedTime;
+    public bool IsUnlocked => unlockEffect.IsUnlocked(ProgressionManager.Instance.GetActiveLevel(unlockUpgrade));
+    public bool IsReady => isActiveAndEnabled && IsUnlocked && Time.time >= nextAllowedTime;
     public float CooldownRemaining => Mathf.Max(0f, nextAllowedTime - Time.time);
-    public float CooldownProgress => cooldown <= 0f ? 1f : Mathf.Clamp01(1f - CooldownRemaining / cooldown);
+    public float CooldownProgress
+    {
+        get
+        {
+            if (!IsUnlocked) return 0f;
+            return cooldown <= 0f ? 1f : Mathf.Clamp01(1f - CooldownRemaining / cooldown);
+        }
+    }
 
     private void Awake()
     {
+        if (unlockUpgrade == null || !(unlockUpgrade.Effect is ShipWeaponUnlockEffect weaponUnlockEffect))
+            throw new InvalidOperationException("ShipWeapon needs a ShipWeaponUnlockUpgrade with a ShipWeaponUnlockEffect.");
+
+        unlockEffect = weaponUnlockEffect;
+
         if (damageUpgrade == null || !(damageUpgrade.Effect is ShipDamageEffect effect))
             throw new InvalidOperationException("ShipWeapon needs a ShipDamageUpgrade with a ShipDamageEffect.");
 
