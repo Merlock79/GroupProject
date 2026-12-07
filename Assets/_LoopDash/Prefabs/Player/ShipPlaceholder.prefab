@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 6438564407030597666}
   - component: {fileID: 5489862361946149645}
   - component: {fileID: 6598199835219366244}
+  - component: {fileID: 2812516961202705518}
   m_Layer: 0
   m_Name: ShipPlaceholder
   m_TagString: Player
@@ -267,11 +268,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d88bb89ec7ef2ea44a555c537c263d0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CubeExplosion
+  unlockUpgrade: {fileID: 0}
   radius: 4
   affectedLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  cooldown: 1.5
+  cooldownUpgrade: {fileID: 0}
   effectPrefab: {fileID: 2433282508537954060, guid: 3ef3ae421f71c5c4e97fe12dc2fc6312, type: 3}
   effectLifetime: 2
   scaleEffectToRadius: 0
@@ -280,6 +282,14 @@ MonoBehaviour:
   flashDuration: 0.3
   flashColor: {r: 0.98742133, g: 0.8928375, b: 0.24530262, a: 1}
   flashOrangeColor: {r: 0.8301887, g: 0.25037912, b: 0.14358597, a: 1}
+--- !u!81 &2812516961202705518
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7289374086260761837}
+  m_Enabled: 1
 --- !u!1001 &7238451102391081001
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 114002}
   - component: {fileID: 114003}
   - component: {fileID: 114004}
+  - component: {fileID: -6189849292992885053}
   m_Layer: 0
   m_Name: ShipPlayer
   m_TagString: Player
@@ -47,8 +48,12 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100000}
   m_Material: {fileID: 0}
-  m_IncludeLayers: {serializedVersion: 2, m_Bits: 0}
-  m_ExcludeLayers: {serializedVersion: 2, m_Bits: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -67,6 +72,17 @@ Rigidbody:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 1
@@ -102,6 +118,7 @@ MonoBehaviour:
   verticalDrag: 0.2
   maxVerticalSpeed: 6
   maxTilt: 20
+  groundTiltRecoveryDistance: 0.75
   collisionMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -132,6 +149,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipController
   movement: {fileID: 114001}
+--- !u!114 &114004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a2574adc5f94946acf279415f6357c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipWeapon
+  bulletPrefab: {fileID: 114000, guid: aaeb08a843854d24b4163f374c046a44, type: 3}
+  muzzle: {fileID: 400200}
+  unlockUpgrade: {fileID: 11400000, guid: 74480dfc8f7f4728854537084b8a70f1, type: 2}
+  damageUpgrade: {fileID: 11400000, guid: 413f8396686c4d4e81dd91c30be19f97, type: 2}
+  bulletCountUpgrade: {fileID: 11400000, guid: 3e66d4fd490c4843af4c567144eeba47, type: 2}
+  cooldown: 0.3
+  shotAngles:
+  - 0
+  - -15
+  - 15
+  - -30
+  - 30
+--- !u!81 &-6189849292992885053
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
 --- !u!1 &100100
 GameObject:
   m_ObjectHideFlags: 0
@@ -212,34 +261,17 @@ MeshRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &114004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a2574adc5f94946acf279415f6357c1, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ShipWeapon
-  bulletPrefab: {fileID: 114000, guid: aaeb08a843854d24b4163f374c046a44, type: 3}
-  muzzle: {fileID: 400200}
-  unlockUpgrade: {fileID: 11400000, guid: 74480dfc8f7f4728854537084b8a70f1, type: 2}
-  damageUpgrade: {fileID: 11400000, guid: 413f8396686c4d4e81dd91c30be19f97, type: 2}
-  bulletCountUpgrade: {fileID: 11400000, guid: 3e66d4fd490c4843af4c567144eeba47, type: 2}
-  cooldown: 0.3
-  shotAngles:
-  - 0
-  - -15
-  - 15
-  - -30
-  - 30
 --- !u!1 &100200
 GameObject:
   m_ObjectHideFlags: 0
