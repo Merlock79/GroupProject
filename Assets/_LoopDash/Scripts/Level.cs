@@ -30,6 +30,7 @@ public class Level : MonoBehaviour
     public float Progress { get; private set; }
     public int Attempts => deathCount + 1;
 
+    public static void ResetAttempts() => deathCount = 0;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
@@ -185,6 +186,7 @@ public class Level : MonoBehaviour
         {
             finished = true;
             Debug.Log("Перемога! Рівень пройдено.");
+            LevelProgress.MarkCompleted(SceneManager.GetActiveScene().name);
             LevelCompleted?.Invoke(this);
         }
     }

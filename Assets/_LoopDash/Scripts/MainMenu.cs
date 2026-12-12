@@ -1,26 +1,25 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Логіка головного меню Loop Runner.
-/// Розмістити в Assets/Scripts/Menu/MainMenu.cs і повісити на об'єкт MainMenu у сцені.
-/// </summary>
 public class MainMenu : MonoBehaviour
 {
-    [Tooltip("Назва сцени тестового рівня (має бути додана до Build Settings).")]
-    [SerializeField] private string testLevelSceneName = "TestLevel";
     [SerializeField] private CanvasGroup menuControls;
     [SerializeField] private ProgressionTreeUI progressionTree;
     [SerializeField] private UnityEngine.UI.Button progressionButton;
 
+    [Header("Вибір рівня")]
+    [SerializeField] private LevelSelectUI levelSelect;
+    [SerializeField] private UnityEngine.UI.Button playButton;
+
     private void OnEnable()
     {
         progressionTree.Closed += RestoreMenuControls;
+        if (levelSelect != null) levelSelect.Closed += RestoreFromLevelSelect;
     }
 
     private void OnDisable()
     {
         progressionTree.Closed -= RestoreMenuControls;
+        if (levelSelect != null) levelSelect.Closed -= RestoreFromLevelSelect;
     }
 
     public void AddTestMoney()
@@ -40,23 +39,25 @@ public class MainMenu : MonoBehaviour
         progressionButton.Select();
     }
 
-    /// <summary>
-    /// Тимчасово завантажує перший тестовий рівень.
-    /// Надалі тут відкриватиметься панель вибору рівнів.
-    /// </summary>
+    /// <summary>Велика кнопка Play: відкриває панель вибору рівня.</summary>
     public void Play()
     {
-        if (!Application.CanStreamedLevelBeLoaded(testLevelSceneName))
+        if (levelSelect == null)
         {
-            Debug.LogError($"[MainMenu] Сцену '{testLevelSceneName}' не знайдено в Build Settings.");
+            Debug.LogError("[MainMenu] Призначте Level Select в Inspector.");
             return;
         }
 
-        CheckpointManager.ClearRun();
-        SceneManager.LoadScene(testLevelSceneName);
+        menuControls.interactable = false;
+        levelSelect.gameObject.SetActive(true);
     }
 
-    /// <summary>Закриває застосунок.</summary>
+    private void RestoreFromLevelSelect()
+    {
+        menuControls.interactable = true;
+        if (playButton != null) playButton.Select();
+    }
+
     public void Exit()
     {
         Application.Quit();
