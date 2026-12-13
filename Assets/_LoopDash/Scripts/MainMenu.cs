@@ -10,16 +10,22 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private LevelSelectUI levelSelect;
     [SerializeField] private UnityEngine.UI.Button playButton;
 
+    [Header("Налаштування")]
+    [SerializeField] private SettingsUI settings;
+    [SerializeField] private UnityEngine.UI.Button settingsButton;
+
     private void OnEnable()
     {
         progressionTree.Closed += RestoreMenuControls;
         if (levelSelect != null) levelSelect.Closed += RestoreFromLevelSelect;
+        if (settings != null) settings.Closed += RestoreFromSettings;
     }
 
     private void OnDisable()
     {
         progressionTree.Closed -= RestoreMenuControls;
         if (levelSelect != null) levelSelect.Closed -= RestoreFromLevelSelect;
+        if (settings != null) settings.Closed -= RestoreFromSettings;
     }
 
     public void AddTestMoney()
@@ -56,6 +62,25 @@ public class MainMenu : MonoBehaviour
     {
         menuControls.interactable = true;
         if (playButton != null) playButton.Select();
+    }
+
+    /// <summary>Кнопка-шестерня: відкриває панель налаштувань.</summary>
+    public void OpenSettings()
+    {
+        if (settings == null)
+        {
+            Debug.LogError("[MainMenu] Призначте Settings в Inspector.");
+            return;
+        }
+
+        menuControls.interactable = false;
+        settings.gameObject.SetActive(true);
+    }
+
+    private void RestoreFromSettings()
+    {
+        menuControls.interactable = true;
+        if (settingsButton != null) settingsButton.Select();
     }
 
     public void Exit()

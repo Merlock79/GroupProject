@@ -124,35 +124,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 300365582801863629, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
   m_PrefabInstance: {fileID: 4590441795819700702}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &631249424
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 514787425}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cf992437aece42fb823765ac98c95dc4, type: 3}
---- !u!224 &631249425 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5116031938504360002, guid: cf992437aece42fb823765ac98c95dc4, type: 3}
-  m_PrefabInstance: {fileID: 631249424}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &631249428 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5116031938504360006, guid: cf992437aece42fb823765ac98c95dc4, type: 3}
-  m_PrefabInstance: {fileID: 631249424}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fb8af213a32efb42a6c4b98127390f5, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::LevelSelectUI
 --- !u!1 &905988674
 GameObject:
   m_ObjectHideFlags: 0
@@ -379,6 +350,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2030506616}
   - component: {fileID: 2030506615}
+  - component: {fileID: 2030506617}
   m_Layer: 0
   m_Name: Audio Source
   m_TagString: Untagged
@@ -498,6 +470,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2030506617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2030506614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83b919f159e30464498f1329a18535c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicVolumeApplier
 --- !u!1 &2060965135
 GameObject:
   m_ObjectHideFlags: 0
@@ -689,37 +673,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2495359862817831219, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
-      propertyPath: playButton
-      value: 
-      objectReference: {fileID: 4590441795819700703}
-    - target: {fileID: 2495359862817831219, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
-      propertyPath: levelSelect
-      value: 
-      objectReference: {fileID: 631249428}
     - target: {fileID: 5873057206579488258, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
       propertyPath: m_Name
       value: MainMenu
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 300365582801863629, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 631249425}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
---- !u!114 &4590441795819700703 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4208405095854642241, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
-  m_PrefabInstance: {fileID: 4590441795819700702}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &7247768999166399201
 PrefabInstance:
   m_ObjectHideFlags: 0

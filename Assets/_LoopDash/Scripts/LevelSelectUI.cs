@@ -57,10 +57,12 @@ public class LevelSelectUI : MonoBehaviour
         Closed?.Invoke();
     }
 
+    /// <summary>Скидає відкриті рівні. Викликається з налаштувань.</summary>
     [ContextMenu("Reset Level Progress")]
-    private void ResetProgress()
+    public void ResetAllProgress()
     {
         foreach (string scene in levelScenes) LevelProgress.Reset(scene);
+        PlayerPrefs.Save();
         RefreshButtons();
         Debug.Log("[LevelSelect] Прогрес рівнів скинуто");
     }
