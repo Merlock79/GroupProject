@@ -6,13 +6,25 @@ public class LevelSelectUI : MonoBehaviour
 {
     [Tooltip("Назви сцен рівнів по порядку. Мають збігатися з Build Settings.")]
     [SerializeField] private string[] levelScenes = { "TestLevel", "Level2" };
-    [SerializeField] private UnityEngine.UI.Button firstLevelButton;
+    [SerializeField] private UnityEngine.UI.Button[] levelButtons;
 
     public event Action Closed;
 
     private void OnEnable()
     {
-        if (firstLevelButton != null) firstLevelButton.Select();
+        RefreshButtons();
+        levelButtons[0].Select();
+    }
+
+    private void RefreshButtons()
+    {
+        for (int i = 0; i < levelButtons.Length; i++)
+            levelButtons[i].interactable = i < levelScenes.Length && IsUnlocked(i);
+    }
+
+    private bool IsUnlocked(int index)
+    {
+        return index == 0 || LevelProgress.IsCompleted(levelScenes[index - 1]);
     }
 
     /// <summary>Для кнопок рівнів: OnClick → SelectLevel, в полі число 0, 1, ...</summary>
@@ -24,8 +36,7 @@ public class LevelSelectUI : MonoBehaviour
             return;
         }
 
-        // Рівень відкритий, якщо він перший або попередній пройдено. Інакше клік мовчки ігнорується.
-        if (index > 0 && !LevelProgress.IsCompleted(levelScenes[index - 1])) return;
+        if (!IsUnlocked(index)) return;
 
         string scene = levelScenes[index];
         if (!Application.CanStreamedLevelBeLoaded(scene))
@@ -50,6 +61,7 @@ public class LevelSelectUI : MonoBehaviour
     private void ResetProgress()
     {
         foreach (string scene in levelScenes) LevelProgress.Reset(scene);
+        RefreshButtons();
         Debug.Log("[LevelSelect] Прогрес рівнів скинуто");
     }
 }
