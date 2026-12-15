@@ -20,14 +20,17 @@ public class CheckpointManager : MonoBehaviour
     private static string levelScenePath;
     private static CheckpointManager instance;
 
-    [SerializeField, Min(0)] private int installationLimit = 3;
+    [SerializeField] private Level level;
+    [SerializeField] private UpgradeDefinition countUpgrade;
+    [SerializeField] private UpgradeDefinition rewardUpgrade;
 
     private readonly List<GameObject> markers = new List<GameObject>();
     private InputAction setAction;
-    private InputAction undoAction;
+    private InputAction restartAction;
+    private bool runEnded;
 
     public static CheckpointManager Instance => instance;
-    public int Capacity => installationLimit;
+    public int Capacity { get; private set; }
     public int Remaining => Mathf.Max(0, Capacity - history.Count);
     public IReadOnlyList<Checkpoint> History => history;
     public static Checkpoint? Active => history.Count == 0 ? (Checkpoint?)null : history[history.Count - 1];
@@ -51,39 +54,55 @@ public class CheckpointManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        CheckpointCountEffect effect = (CheckpointCountEffect)countUpgrade.Effect;
+        Capacity = effect.GetCapacity(ProgressionManager.Instance.GetActiveLevel(countUpgrade));
         setAction = new InputAction("Set Checkpoint", InputActionType.Button, "<Keyboard>/x");
-        undoAction = new InputAction("Undo Checkpoint", InputActionType.Button, "<Keyboard>/z");
+        restartAction = new InputAction("Restart Level", InputActionType.Button, "<Keyboard>/z");
     }
 
     private void OnEnable()
     {
+        Level.LevelCompleted += HandleLevelCompleted;
         setAction.performed += Set;
-        undoAction.performed += Undo;
+        restartAction.performed += Restart;
         setAction.Enable();
-        undoAction.Enable();
+        restartAction.Enable();
         RebuildMarkers();
     }
 
     private void OnDisable()
     {
+        Level.LevelCompleted -= HandleLevelCompleted;
         setAction.performed -= Set;
-        undoAction.performed -= Undo;
+        restartAction.performed -= Restart;
         setAction.Disable();
-        undoAction.Disable();
+        restartAction.Disable();
         ClearMarkers();
     }
 
     private void OnDestroy()
     {
         setAction.Dispose();
-        undoAction.Dispose();
+        restartAction.Dispose();
         if (instance == this) instance = null;
+    }
+
+    private void HandleLevelCompleted(Level completedLevel)
+    {
+        if (runEnded || completedLevel != level) return;
+
+        runEnded = true;
+        CheckpointRewardEffect effect = (CheckpointRewardEffect)rewardUpgrade.Effect;
+        int rewardLevel = ProgressionManager.Instance.GetActiveLevel(rewardUpgrade);
+        int bonus = Remaining * effect.GetCoinsPerCheckpoint(rewardLevel);
+        if (bonus > 0)
+            CoinStorage.AddCoins(bonus);
     }
 
     private void Set(InputAction.CallbackContext context)
     {
         PlayerModeManager manager = PlayerModeManager.Instance;
-        if (manager.CurrentPlayer == null || Remaining == 0) return;
+        if (runEnded || Remaining == 0 || manager.CurrentPlayer == null) return;
 
         GameObject player = manager.CurrentPlayer;
         if ((player.TryGetComponent(out CubeController cube) && cube.IsDead) ||
@@ -94,12 +113,12 @@ public class CheckpointManager : MonoBehaviour
         AddMarker(position);
     }
 
-    private void Undo(InputAction.CallbackContext context)
+    private void Restart(InputAction.CallbackContext context)
     {
-        if (history.Count == 0) return;
+        if (runEnded) return;
 
-        history.RemoveAt(history.Count - 1);
-        RebuildMarkers();
+        runEnded = true;
+        level.RestartLevel();
     }
 
     private void AddMarker(Vector3 position)

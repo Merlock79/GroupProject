@@ -146,6 +146,8 @@ public class Level : MonoBehaviour
 
     public void RestartLevel()
     {
+        StopAllCoroutines();
+        finished = true;
         deathCount = 0;
         CheckpointManager.ClearRun();
         ReloadCurrentScene();

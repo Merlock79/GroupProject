@@ -6991,6 +6991,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9916000002}
   - component: {fileID: 9916000003}
+  - component: {fileID: 9917000020}
   m_Layer: 0
   m_Name: PlayerModeManager
   m_TagString: Untagged
@@ -7030,6 +7031,21 @@ MonoBehaviour:
   startPoint: {fileID: 1814463676}
   startMode: 0
   debugModeSwitching: 0
+--- !u!114 &9917000020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9916000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb2ad28c5697457492050267265343ff, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
+  level: {fileID: 154968067}
+  countUpgrade: {fileID: 11400000, guid: 9ad8fd646431435c829e84783f839e35, type: 2}
+  rewardUpgrade: {fileID: 11400000, guid: 6b41b1c2ef5747e88211b1a365bcac00, type: 2}
 --- !u!1001 &3675599506912145597
 PrefabInstance:
   m_ObjectHideFlags: 0

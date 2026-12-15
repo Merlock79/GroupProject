@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public enum PlayerMode { Cube, Ship }
 
+[RequireComponent(typeof(CheckpointManager))]
 public class PlayerModeManager : MonoBehaviour
 {
     public static PlayerModeManager Instance { get; private set; }
@@ -28,8 +29,6 @@ public class PlayerModeManager : MonoBehaviour
         }
         Instance = this;
         CheckpointManager.BeginLevel(gameObject.scene.path);
-        if (!TryGetComponent(out CheckpointManager checkpointManager))
-            gameObject.AddComponent<CheckpointManager>();
 
         GameObject existing = GameObject.FindGameObjectWithTag("Player");
         CheckpointManager.Checkpoint? checkpoint = CheckpointManager.Active;
