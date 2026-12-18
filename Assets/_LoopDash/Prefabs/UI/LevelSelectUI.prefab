@@ -950,6 +950,7 @@ MonoBehaviour:
   levelScenes:
   - Level 1
   - Level 2
+  - Level 3
   levelButtons:
   - {fileID: 1437361746}
   - {fileID: 1215988597}

@@ -1,0 +1,25 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.4/staging' branch; Version is '6000.4.11f1 (b0a1d6caadd2) revision 11575766'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'uk' Physical Memory: 16191 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+[Licensing::IpcConnector] Connection to channel LicenseClient-hfshfsjk refused
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-18T18:06:59Z
+Assertion failed on expression: 'SUCCEEDED(hr)'
+Assertion failed on expression: 'wmiOpened'
+Assertion failed on expression: 'ERROR_SUCCESS == status'
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.4.11f1\Editor\Unity.exe
+-batchmode
+-nographics
+-projectPath
+C:\Users\hfshfsjk\Documents\GitHub\GroupProject
+-logFile
+C:\Users\hfshfsjk\Documents\GitHub\GroupProject\level3-dump.log
+-executeMethod
+Level3Authoring.DumpLevel2
+Successfully changed project path to: C:\Users\hfshfsjk\Documents\GitHub\GroupProject
+C:/Users/hfshfsjk/Documents/GitHub/GroupProject
+Exiting without the bug reporter. Application will terminate with return code 1

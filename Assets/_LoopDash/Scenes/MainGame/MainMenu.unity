@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &139038428 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8449931971161776360, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+  m_PrefabInstance: {fileID: 4590441795819700702}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb8af213a32efb42a6c4b98127390f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelSelectUI
 --- !u!224 &514787425 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 300365582801863629, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
@@ -672,6 +683,44 @@ PrefabInstance:
     - target: {fileID: 300365582801863629, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727849827296282706, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727849827296282706, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727849827296282706, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 139038428}
+    - target: {fileID: 3727849827296282706, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727849827296282706, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SelectLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727849827296282706, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LevelSelectUI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727849827296282706, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727849827296282706, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727849828155324127, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
+      propertyPath: m_text
+      value: 'Level 3
+
+'
       objectReference: {fileID: 0}
     - target: {fileID: 5873057206579488258, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
       propertyPath: m_Name
