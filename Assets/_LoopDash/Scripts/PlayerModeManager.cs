@@ -60,6 +60,12 @@ public class PlayerModeManager : MonoBehaviour
 
     public void SetMode(PlayerMode mode)
     {
+        if (CurrentPlayer != null) SetMode(mode, CurrentPlayer.transform.position);
+    }
+
+    public void SetMode(PlayerMode mode, Vector3 position)
+    {
+        if (!isActiveAndEnabled) return;
         if (mode == CurrentMode || lastSwapFrame == Time.frameCount || CurrentPlayer == null) return;
         if ((CurrentPlayer.TryGetComponent(out CubeController cube) && cube.IsDead) ||
             (CurrentPlayer.TryGetComponent(out ShipController ship) && ship.IsDead)) return;
@@ -67,7 +73,6 @@ public class PlayerModeManager : MonoBehaviour
         if (prefab == null) return;
 
         lastSwapFrame = Time.frameCount;
-        Vector3 position = CurrentPlayer.transform.position;
         Quaternion rotation = CurrentPlayer.transform.rotation;
         GameObject oldPlayer = CurrentPlayer;
         CurrentPlayer = Instantiate(prefab, position, rotation);
@@ -76,6 +81,7 @@ public class PlayerModeManager : MonoBehaviour
         Destroy(oldPlayer);
         ValidatePlayer(CurrentPlayer);
         OnPlayerChanged?.Invoke(CurrentPlayer);
+        MeshBurst.ChangeMode(prefab, position, mode);
     }
 
     private GameObject GetPrefab(PlayerMode mode) => mode == PlayerMode.Cube ? cubePrefab : shipPrefab;

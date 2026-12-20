@@ -10,6 +10,7 @@ public class DestructibleBlock : MonoBehaviour
         if (destroyed) return;
         destroyed = true;
 
+        MeshBurst.BreakBlock(gameObject);
         Destroy(gameObject);
     }
 }

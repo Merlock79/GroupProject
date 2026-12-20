@@ -28,11 +28,6 @@ public class MainMenu : MonoBehaviour
         if (settings != null) settings.Closed -= RestoreFromSettings;
     }
 
-    public void AddTestMoney()
-    {
-        CoinStorage.AddCoins(100f);
-    }
-
     public void OpenProgression()
     {
         menuControls.interactable = false;

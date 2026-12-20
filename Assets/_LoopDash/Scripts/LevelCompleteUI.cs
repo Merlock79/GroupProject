@@ -20,7 +20,7 @@ public class LevelCompleteUI : MonoBehaviour
     private void OnEnable()
     {
         if (panel != null) panel.SetActive(false);
-        Level.LevelCompleted += HandleLevelCompleted;
+        Level.FinishAnimationCompleted += HandleLevelCompleted;
         if (retryButton != null) retryButton.onClick.AddListener(RetryLevel);
 
         if (nextLevelButton != null)
@@ -32,7 +32,7 @@ public class LevelCompleteUI : MonoBehaviour
 
     private void OnDisable()
     {
-        Level.LevelCompleted -= HandleLevelCompleted;
+        Level.FinishAnimationCompleted -= HandleLevelCompleted;
         if (retryButton != null) retryButton.onClick.RemoveListener(RetryLevel);
         if (nextLevelButton != null) nextLevelButton.onClick.RemoveListener(LoadNextLevel);
     }

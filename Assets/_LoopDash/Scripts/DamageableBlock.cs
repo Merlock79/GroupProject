@@ -24,6 +24,7 @@ public sealed class DamageableBlock : MonoBehaviour
         Health = Mathf.Max(0f, Health - damage);
         if (Health == 0f)
         {
+            MeshBurst.BreakBlock(gameObject);
             gameObject.SetActive(false);
             Destroy(gameObject);
         }

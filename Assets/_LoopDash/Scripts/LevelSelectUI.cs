@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class LevelSelectUI : MonoBehaviour
 {
     [Tooltip("Назви сцен рівнів по порядку. Мають збігатися з Build Settings.")]
-    [SerializeField] private string[] levelScenes = { "Level 1", "Level 2", "Level 3" };
+    [SerializeField] private string[] levelScenes = { "Level 1", "Level 2", "Level 3", "Level 4" };
     [SerializeField] private UnityEngine.UI.Button[] levelButtons;
 
     public event Action Closed;

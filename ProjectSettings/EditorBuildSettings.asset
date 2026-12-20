@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_LoopDash/Scenes/MainGame/Level 3/Level 3.unity
     guid: d89641ef6304d7347bf60be93f0be9a4
+  - enabled: 1
+    path: Assets/_LoopDash/Scenes/MainGame/Level 4/Level 4.unity
+    guid: bdd46959978a43baaad9aa6f4c9733a5
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

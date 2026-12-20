@@ -716,12 +716,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
-    - target: {fileID: 3727849828155324127, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
-      propertyPath: m_text
-      value: 'Level 3
-
-'
-      objectReference: {fileID: 0}
     - target: {fileID: 5873057206579488258, guid: 33c100ac22f83654289fd34e7da5929c, type: 3}
       propertyPath: m_Name
       value: MainMenu

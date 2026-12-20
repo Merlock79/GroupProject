@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class Level : MonoBehaviour
 {
     public static event Action<Level> LevelCompleted;
+    public static event Action<Level> FinishAnimationCompleted;
     [Header("Посилання")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform finishPoint;
@@ -36,6 +37,7 @@ public class Level : MonoBehaviour
     {
         deathCount = 0;
         LevelCompleted = null;
+        FinishAnimationCompleted = null;
     }
 
     private void Awake()
@@ -190,7 +192,28 @@ public class Level : MonoBehaviour
             Debug.Log("Перемога! Рівень пройдено.");
             LevelProgress.MarkCompleted(SceneManager.GetActiveScene().name);
             LevelCompleted?.Invoke(this);
+            StartCoroutine(FinishRun());
         }
+    }
+
+    private IEnumerator FinishRun()
+    {
+        if (PlayerModeManager.Instance != null)
+            PlayerModeManager.Instance.enabled = false;
+
+        player.GetComponent<Collider>().enabled = false;
+        foreach (MonoBehaviour behaviour in player.GetComponents<MonoBehaviour>())
+        {
+            if (behaviour is not PlayerEffects)
+                behaviour.enabled = false;
+        }
+
+        if (player.TryGetComponent(out PlayerEffects effects))
+            yield return effects.PlayFinish(finishPoint.position);
+
+        player.gameObject.SetActive(false);
+        finishPoint.gameObject.SetActive(false);
+        FinishAnimationCompleted?.Invoke(this);
     }
 
     private void UpdateProgress()

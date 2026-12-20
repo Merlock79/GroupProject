@@ -66,6 +66,11 @@ public class SettingsUI : MonoBehaviour
 
     private void OnVolumeChanged(float value) => MusicSettings.Volume = value;
 
+    public void AddTestMoney()
+    {
+        CoinStorage.AddCoins(100f);
+    }
+
     private void OnResetPressed()
     {
         if (confirmPanel != null) confirmPanel.SetActive(true);
